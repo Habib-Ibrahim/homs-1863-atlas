@@ -2,7 +2,7 @@
 
 An interactive manuscript atlas of the city described by Constantin ibn Dāʾūd.
 
-[Open the atlas](https://habib-ibrahim.github.io/homs-1863-atlas/) · [Search the register](https://habib-ibrahim.github.io/homs-1863-atlas/#records) · [Sources and method](https://habib-ibrahim.github.io/homs-1863-atlas/#method)
+[Open the atlas](https://habib-ibrahim.github.io/homs-1863-atlas/) · [Interactive Map · الخريطة التفاعلية](https://habib-ibrahim.github.io/homs-1863-atlas/#map) · [Search the register](https://habib-ibrahim.github.io/homs-1863-atlas/#records) · [Sources and method](https://habib-ibrahim.github.io/homs-1863-atlas/#method)
 
 Habib Ibrahim · Goethe University Frankfurt · [ORCID](https://orcid.org/0000-0002-1667-9973)
 
@@ -18,4 +18,12 @@ Ibrahim, Habib. *Homs in 1862–1863. A manuscript atlas of the city described b
 
 The original atlas, diagrams, tables, software and commentary are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The licence does not extend to third-party manuscript images. The atlas contains no scans.
 
-The online edition uses the same embedded data and interactive code as the archived HTML. The web page adds the institutional affiliation, citation metadata and links to the archive.
+## Interactive map
+
+The [interactive map](https://habib-ibrahim.github.io/homs-1863-atlas/#map) is a web supplement. The manuscript data match version 0.9.1 on Zenodo. The archive preserves the manuscript edition without the map.
+
+Select a number to read the passages associated with a place, for example [Bāb Tadmur](https://habib-ibrahim.github.io/homs-1863-atlas/#map/place/G7). The 27 named places index 112 distinct relations. Counts at different places can include the same relation. A plus sign indicates several places grouped under one number.
+
+The 16 route groups share 142 drawn sections. Solid blue lines show probable matches, orange dashes show hypotheses and grey dots mark gaps in the historical evidence. [Fourteen connections](https://habib-ibrahim.github.io/homs-1863-atlas/#map/unplaced) remain unplaced. The drawing is approximate and gives no surveyed locations or property boundaries.
+
+Compare selected observations from the [1930 aerial photograph](https://habib-ibrahim.github.io/homs-1863-atlas/#map/1930), the [1934 road map](https://habib-ibrahim.github.io/homs-1863-atlas/#map/1934) and the [1945 street plan](https://habib-ibrahim.github.io/homs-1863-atlas/#map/1945). The guide below the drawing gives source links and credits. These later sources cannot establish the exact courses of streets in 1862–63.
