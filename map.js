@@ -258,7 +258,7 @@ const nuance=k=>({
 const keys=()=>`<details id="mapMethod"><summary>${t("How to read the map and its sources","دليل الخريطة ومصادرها")}</summary><div class="sourcesText">
  <p>${t("The numbers count distinct relations in Cambridge Add. 338. We can associate 112 of the 626 relations with 27 named places. The remaining 514 stay in the register. A relation may occur at two places. Each marker counts it once.","تدلّ الأرقام على عدد العلاقات المستخرجة من مخطوط كمبردج الإضافي ٣٣٨. أمكن ربط ١١٢ علاقة من أصل ٦٢٦ بمواضع مسمّاة عددها ٢٧. تبقى ٥١٤ علاقة في السجل. وقد ترتبط العلاقة بموضعين فتُحسب مرّة واحدة عند كلّ علامة.")}</p>
  <p>${t("The labels give approximate areas, including five pairs of nearby places that share a marker. Zoom in to separate clusters. Names and counts index the text. A gate marker cannot locate the original opening or define parcel boundaries.","تدلّ الأسماء على مناطق تقريبية. يجتمع كلّ زوج من خمسة أزواج متقاربة في علامة واحدة. كبّر الخريطة لفصل التجمّعات. تربط الأسماء والأعداد الخريطة بالنصّ، ولا تعيّن علامة الباب موضع فتحته الأصلية أو حدود العقارات.")}</p>
- <p>${t("The 16 route groups share some sections. Blue indicates 17 probable matches. Orange marks 114 proposals. Grey shows 11 gaps in the historical evidence. Small dots indicate where sections meet in the drawing. Fourteen further connections lack a defensible course and are listed separately.","تتشارك مجموعات الطرق الستّ عشرة بعض المقاطع. يبيّن الأزرق ١٧ مقطعاً مرجّحاً والبرتقالي ١١٤ مقطعاً افتراضياً والرمادي ١١ فجوة في الشواهد التاريخية. تبيّن النقاط الصغيرة التقاء المقاطع في الرسم. ونورد على حدة ١٤ وصلة لم يمكن تحديد مسارها.")}</p>
+ <p>${t("The 16 route groups share some sections. Blue indicates 17 probable matches. Orange marks 114 proposals. Grey shows 11 gaps in the historical evidence. Small dots indicate where sections meet in the drawing. Fourteen further connections lack a defensible course and are listed separately.","تتشارك كلّ المجموعات (١٦) بعض المقاطع. يبيّن الأزرق ١٧ مقطعاً مرجّحاً والبرتقالي ١١٤ مقطعاً افتراضياً والرمادي ١١ فجوة في الشواهد التاريخية. تبيّن النقاط الصغيرة التقاء المقاطع في الرسم. ونورد على حدة ١٤ وصلة لم يمكن تحديد مسارها.")}</p>
  <p>${t("North is up. The scale refers only to the simplified later street comparisons. Use the gate circuit for Constantin’s measurements. No cadastral boundaries or original map images are included.","الشمال إلى أعلى. مقياس الرسم خاصّ بالطرق المتأخرة المبسّطة. راجع دورة الأبواب لقياسات قسطنطين. لا تتضمّن الخريطة حدود العقارات ولا صور الخرائط الأصلية.")}</p>
  <p>${external(1930,name("y1930"))} · <bdi dir="ltr">Armée du Levant, 10 July 1930. Ifpo / ALIPH, 21543–21545, Licence Ouverte 1.0.</bdi> ${t("Junctions and a street interpreted using the 1945 grid.","استُخدمت شبكة مخطط ١٩٤٥ في قراءة التقاطعات والشارع.")}</p>
  <p>${external(1934,name("y1934"))} · <bdi dir="ltr">Service géographique de l’Armée, Homs, 1:50,000. Eran Laor Collection, National Library of Israel, FL147448669.</bdi></p>
@@ -270,7 +270,7 @@ const local=(path,label,extra='')=>`<button type="button" data-map="${esc(path)}
 const sample=(kind,label=name(kind))=>`<span class="sample"><i aria-hidden="true" class="${kind}"></i>${esc(label)}</span>`;
 const option=(id,label)=>`<option value="${id}">${esc(label)}</option>`;
 const mainTitle=()=>t("Interactive Map","الخريطة التفاعلية");
-const all=()=>t('All 16 route groups','مجموعات الطرق الستّ عشرة');
+const all=()=>t('All 16 route groups','كلّ الطرق (١٦)');
 const fitLabel=()=>t("Reset view","إعادة ضبط العرض");
 function layout(){
  return `<section id="geo" aria-labelledby="mapHead">
@@ -486,24 +486,33 @@ const hits=(a,b)=>a[2]+2>b[0]&&a[0]-2<b[2]&&a[3]+2>b[1]&&a[1]-2<b[3];
 const allowed=(b,blockers)=>b[0]>=4&&b[1]>=4&&b[2]<=width-4&&b[3]<=height-4&&!blockers.some(p=>hits(b,p));
 const labelSides={
  G1:'tblr',G2:'tlbr',G3:'tlbr',G4:'bltr',G5:'tlbr',G6:'btrl',G7:'trbl',
- Pasha:'trbl',Khalid:'tlbr',Two:'lbrt',Siraj:'tbrl',Sawmaa:'tblr',Art:'tb',
- Elian:'rtbl',Anin:'rtbl',Saliba:'blrt',Wahshi:'rblt',Kab:'rtbl',Jafar:'rbtl',Naqib:'tlrb',Sad:'bltr',Fadail:'blrt',Zawiya:'tlbr'
+ Pasha:'trbl',Khalid:'tlbr',Two:'lbrt',Siraj:'btrl',Sawmaa:'tblr',Art:'tb',
+ Elian:'rtbl',Anin:'rtbl',Saliba:'blrt',Wahshi:'rltb',Kab:'rtbl',Jafar:'rbtl',Naqib:'tlrb',Sad:'bltr',Fadail:'lbrt',Zawiya:'tlbr'
 };
 let ctx=null;
 function tag(m,x,y,r,tags){
  if(!ctx)ctx=document.createElement('canvas').getContext('2d');
- const size=compact?13:state.kind||state.group?14.5:16;
+ const size=compact?13:state.kind||state.group||view.z<.94?14:16;
  ctx.font='600 '+size+'px Tahoma,Arial,sans-serif';
- const space=Math.max(24,Math.ceil(ctx.measureText(m.ar).width)+7);
- const dx=r+space/2+5,dy=r+16;
- const pos={t:[0,-dy],b:[0,dy],l:[-dx,0],r:[dx,0]};
- const places=[...(labelSides[m.id]||'tblr')].map(t=>pos[t]);
- places.push([-dx,-dy], [dx,-dy],[-dx,dy],[dx,dy]);
+ const space=Math.max(24,Math.ceil(ctx.measureText(m.ar).width)+6);
+ const dx=r+space/2+5,dy=r+size/2+8;
+ const order=[...(labelSides[m.id]||'tblr')];
+ const places=[],shift=Math.min(space*.34,40);
+ for(const side of order){
+  if(side==='l'||side==='r'){
+   const left=side==='l'?-dx:dx;
+   for(const off of [0,5,-5])places.push([left,off]);
+  }else{
+   const up=side==='t'?-1:1;
+   for(const off of [0,6,-6,shift*.5,-shift*.5,shift,-shift])places.push([off,up*dy]);
+   for(const off of [0,shift*.5,-shift*.5])places.push([off,up*(dy+6)]);
+  }
+ }
  for(const [a,b] of places){
-  const area=box(x+a,y+b,space,size+6);
+  const area=box(x+a,y+b,space,size+5);
   if(!allowed(area,tags))continue;
   tags.push(area);
-  return `<text class="mapArab" lang="ar" x="${fixed(x+a)}" y="${fixed(y+b+size*.33)}">${esc(m.ar)}</text>`;
+  return `<text class="mapArab" lang="ar" style="font-size:${size}px" x="${fixed(x+a)}" y="${fixed(y+b+size*.33)}">${esc(m.ar)}</text>`;
  }
  return '';
 }
@@ -511,7 +520,7 @@ let pointIndex=[];
 function indexLayer(tags){
  pointIndex=[];
  if(!shown.marker)return '';
- const rr=compact?12:14,items=[];
+ const rr=compact?12:view.z<.91?13:14,items=[];
  const keyIds=state.group?new Set(refUnion(members.get(state.group))):null;
  const ranked=piles.slice().sort((a,b)=>Number(b.some(v=>state.id===v.id))-Number(a.some(v=>state.id===v.id)));
  for(const pile of ranked){
@@ -523,13 +532,16 @@ function indexLayer(tags){
   if(group)group.pile.push(...pile);
   else items.push({x,y,pile:[...pile],m});
  }
- for(const i of items) tags.push(box(i.x,i.y,rr*2+4,rr*2+4));
- return items.map(({x,y,pile,m})=>{
+ for(const i of items)tags.push(box(i.x,i.y,rr*2+4,rr*2+4));
+ const priority=['Khalid','G1','G2','G3','G4','G5','G6','G7','Naqib','Pasha','Anin','Elian','Fadail','Siraj','Kab','Two','Saliba','Sad','Wahshi','Jafar','Sawmaa','Zawiya'];
+ const rank=m=>m.id===state.id?-1:priority.includes(m.id)?priority.indexOf(m.id):99;
+ for(const i of items.slice().sort((a,b)=>rank(a.m)-rank(b.m)))i.label=tag(i.m,i.x,i.y,rr,tags);
+ return items.map(({x,y,pile,m,label})=>{
   const selected=state.kind==='place'&&pile.some(s=>s.id===state.id);
   const refs=refUnion(pile),amount=refs.length,id='place/'+m.id;
   const names=pile.map(title).join(' · ');
-  const hover=names+' · '+amount+t(' manuscript relations',' علاقة في المخطوط');
-  const label=tag(m,x,y,rr,tags);
+  const hover=names+' · '+amount+t(amount===1?' manuscript relation':' manuscript relations',' علاقة في المخطوط');
+
   const value=`<g transform="translate(${x},${y})">
     <circle class="ring" r="${rr+4}" fill="none" stroke="#1b433e" stroke-width="2.4" opacity="${selected?1:0}"/>
     <circle r="${rr+3.4}" fill="transparent"/>
