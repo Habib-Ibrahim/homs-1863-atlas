@@ -257,7 +257,7 @@ const nuance=k=>({
 })[k];
 const keys=()=>`<details id="mapMethod"><summary>${t("How to read the map and its sources","دليل الخريطة ومصادرها")}</summary><div class="sourcesText">
  <p>${t("The numbers count distinct relations in Cambridge Add. 338. We can associate 112 of the 626 relations with 27 named places. The remaining 514 stay in the register. A relation may occur at two places. Each marker counts it once.","تدلّ الأرقام على عدد العلاقات المستخرجة من مخطوط كمبردج الإضافي ٣٣٨. أمكن ربط ١١٢ علاقة من أصل ٦٢٦ بمواضع مسمّاة عددها ٢٧. تبقى ٥١٤ علاقة في السجل. وقد ترتبط العلاقة بموضعين فتُحسب مرّة واحدة عند كلّ علامة.")}</p>
- <p>${t("The labels give approximate areas, including five pairs of nearby places that share a marker. Zoom in to separate clusters. Names and counts index the text. A gate marker cannot locate the original opening or define parcel boundaries.","تدلّ الأسماء على مناطق تقريبية. يجتمع كلّ زوج من خمسة أزواج متقاربة في علامة واحدة. كبّر الخريطة لفصل التجمّعات. تربط الأسماء والأعداد الخريطة بالنصّ، ولا تعيّن علامة الباب موضع فتحته الأصلية أو حدود العقارات.")}</p>
+ <p>${t("The labels give approximate areas. A plus sign marks places grouped together. Zoom in to separate clusters. Five pairs of nearby places still share a marker at every scale. Names and counts index the text. A gate marker cannot locate the original opening or define parcel boundaries.","تدلّ الأسماء على مناطق تقريبية. تشير علامة (+) إلى اجتماع عدّة مواضع تحت رقم واحد. كبّر الخريطة للفصل بينها. وفي خمس حالات يبقى موضعان متقاربان تحت رقم واحد مهما كبّرت الخريطة. تربط الأسماء والأعداد الخريطة بالنصّ، ولا تعيّن علامة الباب موضع فتحته الأصلية أو حدود العقارات.")}</p>
  <p>${t("The 16 route groups share some sections. Blue indicates 17 probable matches. Orange marks 114 proposals. Grey shows 11 gaps in the historical evidence. Small dots indicate where sections meet in the drawing. Fourteen further connections lack a defensible course and are listed separately.","تتشارك كلّ المجموعات (١٦) بعض المقاطع. يبيّن الأزرق ١٧ مقطعاً مرجّحاً والبرتقالي ١١٤ مقطعاً افتراضياً والرمادي ١١ فجوة في الشواهد التاريخية. تبيّن النقاط الصغيرة التقاء المقاطع في الرسم. ونورد على حدة ١٤ وصلة لم يمكن تحديد مسارها.")}</p>
  <p>${t("North is up. The scale refers only to the simplified later street comparisons. Use the gate circuit for Constantin’s measurements. No cadastral boundaries or original map images are included.","الشمال إلى أعلى. مقياس الرسم خاصّ بالطرق المتأخرة المبسّطة. راجع دورة الأبواب لقياسات قسطنطين. لا تتضمّن الخريطة حدود العقارات ولا صور الخرائط الأصلية.")}</p>
  <p>${external(1930,name("y1930"))} · <bdi dir="ltr">Armée du Levant, 10 July 1930. Ifpo / ALIPH, 21543–21545, Licence Ouverte 1.0.</bdi> ${t("Junctions and a street interpreted using the 1945 grid.","استُخدمت شبكة مخطط ١٩٤٥ في قراءة التقاطعات والشارع.")}</p>
@@ -269,8 +269,14 @@ const get=id=>document.getElementById(id);
 const local=(path,label,extra='')=>`<button type="button" data-map="${esc(path)}" ${extra}>${esc(label)}</button>`;
 const sample=(kind,label=name(kind))=>`<span class="sample"><i aria-hidden="true" class="${kind}"></i>${esc(label)}</span>`;
 const option=(id,label)=>`<option value="${id}">${esc(label)}</option>`;
+const arabicNumber=n=>String(n).replace(/[0-9]/g,x=>"٠١٢٣٤٥٦٧٨٩"[x]);
+function relationCount(n,distinct=false){
+ if(n===1)return "علاقة واحدة";
+ if(n===2)return distinct?"علاقتان مختلفتان":"علاقتان";
+ return arabicNumber(n)+(n<11?" علاقات":" علاقة")+(distinct?" مختلفة":"");
+}
 const mainTitle=()=>t("Interactive Map","الخريطة التفاعلية");
-const all=()=>t('All 16 route groups','كلّ الطرق (١٦)');
+const all=()=>t('All 16 route groups','كلّ المجموعات (١٦)');
 const fitLabel=()=>t("Reset view","إعادة ضبط العرض");
 function layout(){
  return `<section id="geo" aria-labelledby="mapHead">
@@ -368,7 +374,7 @@ function panel(){
   tag=sample('marker',t("Place index","فهرس المواضع"));
   const count=refUnion(all).length;
   txt=`<h2>${esc(title(m))}</h2><div class="alternate" dir="${ar?'ltr':'rtl'}" lang="${ar?'en':'ar'}">${esc(ar?m.en:m.ar)}</div>`;
-  if(many)txt+=`<div class="note">${t(`The marker groups ${all.length} nearby places and ${count} distinct relations. Choose a place below.`,`تجمع العلامة ${all.length} مواضع متقاربة و${count} علاقة مختلفة. اختر موضعاً من القائمة.`)}
+  if(many)txt+=`<div class="note">${t(`The marker groups ${all.length} nearby places and ${count} distinct relations. Choose a place below.`,`تجمع هذه العلامة ${all.length===2?"موضعين متقاربين":arabicNumber(all.length)+" مواضع متقاربة"}. وفيها ${relationCount(count,true)}. اختر موضعاً لقراءة شواهده.`)}
     <div class="other">${all.map(o=>local(prefix()+'/place/'+o.id,title(o)+' · '+o.refs.length,`data-peer="true" aria-pressed="${o.id===id}"`)).join('')}</div></div>`;
   txt+=`<p class="tiny">${t("Approximate reference for reading the text. The original site is uncertain.","علامة تقريبية لقراءة النصّ. لم يثبت الموضع الأصلي بدقّة.")}</p>`;
   const gi=G.findIndex(g=>g.id===id),diags=D.places.map((p,i)=>p.gate===id||p.edges.some(e=>e.ids.some(k=>m.refs.includes(k)))?btn('l'+i,title(p)):'').join('');
@@ -540,7 +546,7 @@ function indexLayer(tags){
   const selected=state.kind==='place'&&pile.some(s=>s.id===state.id);
   const refs=refUnion(pile),amount=refs.length,id='place/'+m.id;
   const names=pile.map(title).join(' · ');
-  const hover=names+' · '+amount+t(amount===1?' manuscript relation':' manuscript relations',' علاقة في المخطوط');
+  const hover=names+' · '+t(amount+(amount===1?' manuscript relation':' manuscript relations'),relationCount(amount)+' في المخطوط');
 
   const value=`<g transform="translate(${x},${y})">
     <circle class="ring" r="${rr+4}" fill="none" stroke="#1b433e" stroke-width="2.4" opacity="${selected?1:0}"/>
